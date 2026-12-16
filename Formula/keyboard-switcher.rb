@@ -3,8 +3,8 @@ require "etc"
 class KeyboardSwitcher < Formula
   desc "Auto-disable laptop keyboard and trackpad when external input connects"
   homepage "https://github.com/tohnk/keyboard-switcher"
-  url "https://github.com/tohnk/keyboard-switcher/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "a932cfa86c1cc1aed1e5e1a082c3e3ebc8bd650a907c78823d081285985f5456"
+  url "https://github.com/tohnk/keyboard-switcher/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "5edba19befb619115ed66022273795bbbacfaef85df3a56e1c55d90722e477d1"
   license "MIT"
 
   depends_on :linux
