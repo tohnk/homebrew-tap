@@ -3,8 +3,8 @@ require "etc"
 class KeyboardSwitcher < Formula
   desc "Auto-disable laptop keyboard and trackpad when external input connects"
   homepage "https://github.com/tohnk/keyboard-switcher"
-  url "https://github.com/tohnk/keyboard-switcher/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "5edba19befb619115ed66022273795bbbacfaef85df3a56e1c55d90722e477d1"
+  url "https://github.com/tohnk/keyboard-switcher/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "a8c5aee6e19c45a25a9149ebded2c4a2293a4c8de6d1409f9b8ec69df78ffb93"
   license "MIT"
 
   depends_on :linux
@@ -52,21 +52,15 @@ class KeyboardSwitcher < Formula
 
   def caveats
     <<~EOS
-      Generate a hardware-pinned config for your laptop first:
-        sudo #{opt_bin}/keyboard-switcher init --output /etc/keyboard-switcher/config.toml
+      Run one-command setup (auto-configures verified profiles like Fedora Kinoite,
+      and refuses to mutate unverified distros):
+        sudo #{opt_bin}/keyboard-switcher setup
 
-      Conventional sudo systemd install (recommended on Fedora Kinoite / SELinux):
-        sudo install -Dm755 #{opt_bin}/keyboard-switcher /usr/local/bin/keyboard-switcher
-        sudo restorecon -v /usr/local/bin/keyboard-switcher
-        sudo install -Dm644 #{pkgshare}/keyboard-switcher.service /etc/systemd/system/keyboard-switcher.service
-        sudo systemctl daemon-reload
-        sudo systemctl enable --now keyboard-switcher.service
+      Preview planned changes without modifying your system:
+        sudo #{opt_bin}/keyboard-switcher setup --dry-run
 
-      Or use Homebrew's systemd service manager directly:
-        sudo "$(which brew)" services start keyboard-switcher
-      (Note: on stock Fedora Kinoite, SELinux may block systemd from executing
-      binaries under /home/linuxbrew unless labeled bin_t; use the /usr/local/bin
-      steps above if `systemctl status homebrew.keyboard-switcher` shows 203/EXEC.)
+      Cleanly revert everything setup installed (including any SELinux relabels):
+        sudo keyboard-switcher uninstall
     EOS
   end
 
